@@ -23,6 +23,20 @@ Understanding HTTP is essential for backend developers because Web APIs rely on 
 - [What Are Safe and Idempotent HTTP Methods?](#what-are-safe-and-idempotent-http-methods)
 - [What Are HTTP Status Codes?](#what-are-http-status-codes)
 
+### HTTP Headers
+- [What Are HTTP Headers?](#what-are-http-headers)
+- [What Is the Difference Between Request Headers and Response Headers?](#what-is-the-difference-between-request-headers-and-response-headers)
+- [What Is the Difference Between Content-Type and Accept?](#what-is-the-difference-between-content-type-and-accept)
+
+
+### HTTP Authentication
+- [What Is HTTP Authentication?](#what-is-http-authentication)
+- [What Is the Authorization Header?](#what-is-the-authorization-header)
+- [What Is the WWW-Authenticate Header?](#what-is-the-www-authenticate-header)
+- [How Does the HTTP Authentication Challenge-Response Mechanism Work?](#how-does-the-http-authentication-challenge-response-mechanism-work)
+- [What Is the Difference Between Basic and Bearer Authentication?](#what-is-the-difference-between-basic-and-bearer-authentication)
+
+
 ## What Is HTTP?
 
 **HTTP (Hypertext Transfer Protocol)** is an application-layer protocol that defines how clients and servers communicate and exchange data over a network.
@@ -256,4 +270,130 @@ They are grouped into five categories:
 
 
 **For more details:** [HTTP Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+
+
+## What Are HTTP Headers?
+
+HTTP headers provide additional information about an HTTP request or response.
+
+They consist of name-value pairs and are used for purposes such as:
+
+- Content negotiation.
+- Authentication.
+- Caching.
+- Cookies.
+- Communication metadata.
+
+**Examples:**
+
+```http
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer <token>
+Cache-Control: no-cache
+```
+
+## What Is the Difference Between Request Headers and Response Headers?
+
+| Request Headers                                                                    | Response Headers                                                                 |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| **Sent by the client** to provide information about the request or client preferences. | **Sent by the server** to provide information about the response or server behavior. |
+| Examples: `Accept`, `Authorization`, `Content-Type`, `User-Agent`.                 | Examples: `Content-Type`, `Cache-Control`, `Set-Cookie`, `Location`.             |  
+
+**Important Note:**  
+Some headers, such as `Content-Type` and `Cache-Control` , can appear in both requests and responses, depending on their purpose.
+
+
+
+## What Is the Difference Between Content-Type and Accept?
+
+Both headers are related to content negotiation, but they serve different purposes.
+
+| Header | Purpose | Example |
+|---|---|---|
+| `Content-Type` | Specifies the media type of the representation in the current message body. | `application/json` |
+| `Accept` | Specifies the media types the client is willing to receive in the response. | `application/json` |
+
+
+### Example:
+
+A client sends JSON data and requests a JSON response:
+
+```http
+POST /api/users HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Mohamed"
+}
+```
+
+- `Content-Type`: The request body is JSON.
+- `Accept`: The client expects a JSON response.
+
+
+## What Is HTTP Authentication?
+
+**HTTP Authentication** is a mechanism that allows a server to challenge a client for authentication credentials before granting access to a protected resource.
+
+HTTP defines headers that support authentication.
+
+
+
+## What Is the Authorization Header?
+
+The `Authorization` request header carries authentication credentials from the client to the server.
+
+**Example:**
+
+```http
+GET /api/profile HTTP/1.1
+Host: example.com
+Authorization: Bearer <access-token>
+```
+
+
+## What Is the WWW-Authenticate Header?
+
+The `WWW-Authenticate` response header is sent by the server to indicate the authentication scheme required to access a protected resource.
+
+**Example:**
+
+```http
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Basic realm="Restricted Area"
+```
+
+
+
+## How Does the HTTP Authentication Challenge-Response Mechanism Work?
+
+A typical HTTP authentication challenge-response flow works as follows:
+
+1. The client requests a protected resource without valid credentials.
+2. The server responds with `401 Unauthorized` and a `WWW-Authenticate` header.
+3. The client retries the request with the required credentials using the `Authorization` header.
+4. The server validates the credentials and returns the requested resource if authentication succeeds.
+
+
+## What Is the Difference Between Basic and Bearer Authentication?
+
+| Basic Authentication | Bearer Authentication |
+|---|---|
+| Uses a username and password. | Uses a bearer token. |
+| Credentials are encoded using Base64. | The token is sent as the credential. |
+| Requires HTTPS to protect credentials in transit. | Requires HTTPS to protect the token in transit. |
+| Example: `Authorization: Basic <credentials>` | Example: `Authorization: Bearer <token>` |
+
+**Important Notes:**
+
+- Base64 is an encoding mechanism, not encryption.
+  - **Encoding:**Converts data from one format to another to make it easier to store, process, or transmit. It does not provide security.
+  - **Encryption:** Converts data into an unreadable format to protect its confidentiality. It requires the correct key to decrypt the data.  
+  - **Key difference:** Encoding is for data representation and compatibility, while encryption is for security and confidentiality.
+- Bearer tokens are commonly used with JWT, but a bearer token is not necessarily a JWT.
+
+
+
 
