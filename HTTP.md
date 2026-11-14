@@ -37,6 +37,16 @@ Understanding HTTP is essential for backend developers because Web APIs rely on 
 - [What Is the Difference Between Basic and Bearer Authentication?](#what-is-the-difference-between-basic-and-bearer-authentication)
 
 
+### CORS (Cross-Origin Resource Sharing)
+- [What Is the Same-Origin Policy?](#what-is-the-same-origin-policy)
+- [What Is CORS?](#what-is-cors)
+- [What Is a Preflight Request?](#what-is-a-preflight-request)
+- [What Are the Common CORS Response Headers?](#what-are-the-common-cors-response-headers)
+- [How Does CORS Work?](#how-does-cors-work)
+- [Important CORS Note](#important-cors-note)
+
+ 
+
 ## What Is HTTP?
 
 **HTTP (Hypertext Transfer Protocol)** is an application-layer protocol that defines how clients and servers communicate and exchange data over a network.
@@ -46,14 +56,14 @@ It follows a **request-response model**:
 - The server processes the request and returns an HTTP response.
 
 HTTP is **stateless**, meaning each request is independent. The protocol does not automatically retain information about previous requests.  
-**Example:** Logging in does not automatically authenticate the next request. Cookies or Tokens are used to maintain the user's login state across requests.
+**Example:** Logging in does not automatically authenticate the next request. Cookies or tokens can be used to maintain the user's authentication state across requests.
 
 
 ## How Does HTTP Communication Work?
 
 HTTP communication typically follows these steps:
 
-1. The client identifies the server using its URL.
+1. The client uses the URL to identify the target server and determine where to send the HTTP request.
 2. The client establishes or reuses a connection with the server.
 3. The client sends an HTTP request.
 4. The server receives and processes the request.
@@ -242,7 +252,7 @@ HTTP methods have two important properties: safety and idempotency.
 | Property | Safe | Idempotent |
 | --- | --- | --- |
 | Definition | A method that **does not request any changes to the server's state**. | A method that **produces the same intended result, even if the request is sent multiple times**. |
-| Example | `GET`, `HEAD` | `GET`, `HEAD`,  `PUT`  |
+| Example | `GET`, `HEAD`, `OPTIONS`, `TRACE` | `GET`, `HEAD`, `OPTIONS`, `TRACE`, `PUT`,`DELETE` |
 
 ### Important Note
 
@@ -375,6 +385,29 @@ A typical HTTP authentication challenge-response flow works as follows:
 2. The server responds with `401 Unauthorized` and a `WWW-Authenticate` header.
 3. The client retries the request with the required credentials using the `Authorization` header.
 4. The server validates the credentials and returns the requested resource if authentication succeeds.
+### Example: Browser-Based Basic Authentication
+
+Suppose you open a protected page in your browser that requires Basic Authentication.
+
+The process works as follows:
+
+1. **Initial Request:** The browser sends an HTTP request to the server without authentication credentials.
+2. **Server Challenge:** The server responds with `401 Unauthorized` and specifies Basic Authentication using the `WWW-Authenticate` header.  
+   ```http
+   HTTP/1.1 401 Unauthorized
+   WWW-Authenticate: Basic realm="Restricted Area"
+   ```
+3. **Client Response:** The browser recognizes the authentication challenge and may display a username and password prompt. After the user enters their credentials, the browser sends another request with the `Authorization` header.  
+   ```http
+   GET /protected HTTP/1.1
+   Host: example.com
+   Authorization: Basic <credentials>
+   ```
+4. **Authentication:** The server validates the credentials. If they are valid, it returns the requested resource.
+
+### Important Note:
+
+Not all authentication schemes follow this exact flow. For example, with Bearer authentication, the client commonly obtains an access token through a separate authentication process and then sends it in the Authorization header with subsequent requests.
 
 
 ## What Is the Difference Between Basic and Bearer Authentication?
@@ -393,6 +426,187 @@ A typical HTTP authentication challenge-response flow works as follows:
   - **Encryption:** Converts data into an unreadable format to protect its confidentiality. It requires the correct key to decrypt the data.  
   - **Key difference:** Encoding is for data representation and compatibility, while encryption is for security and confidentiality.
 - Bearer tokens are commonly used with JWT, but a bearer token is not necessarily a JWT.
+
+
+
+
+## What Is the Same-Origin Policy?
+
+The **Same-Origin Policy (SOP)** is a browser security mechanism that restricts how documents and scripts from one origin can interact with resources from another origin.
+
+Two URLs have the same origin only if they share the same:
+
+- **Scheme (Protocol):** `http` or `https`.
+- **Host:** Domain name or IP address.
+- **Port:** Such as `80`, `443`, or `3000`.
+
+**Example:**
+
+```text
+https://example.com
+https://api.example.com
+```
+
+These URLs have different origins because their hosts are different.
+
+
+## What Is CORS?
+
+**CORS (Cross-Origin Resource Sharing)** is a browser-enforced security mechanism that allows a server to specify which origins are permitted to access its resources from browser-based applications using **HTTP CORS response headers**.
+
+
+### Example
+
+Suppose you have two applications:
+
+- Frontend: `http://localhost:3000`
+- Backend (.NET API): `http://localhost:5000`
+
+The frontend wants to send an HTTP request to the backend API.
+
+Since they use different ports (`3000` and `5000`), they have different origins. Therefore, the browser applies CORS rules to determine whether the frontend is allowed to access the backend's response.
+
+The backend can allow the frontend by returning this HTTP response header:
+
+```http
+Access-Control-Allow-Origin: http://localhost:3000
+```
+
+This tells the browser that the frontend running at `http://localhost:3000` is allowed to access the response.
+
+### Important Notes
+- CORS is not an authentication or authorization mechanism
+- Requests made by tools such as Postman or server-side applications (such as .NET applications) are not restricted by browser CORS enforcement.
+
+
+
+## What Is a Preflight Request?
+
+A **Preflight Request** is an HTTP `OPTIONS` request sent by the browser before certain cross-origin requests **to check whether the server allows the requested method and headers**.
+
+**Important:** Not all cross-origin requests trigger a preflight request. Simple requests can be sent without a preflight request.
+
+**Example:**
+
+```http
+OPTIONS /api/users HTTP/1.1
+Origin: https://frontend.example.com
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type, authorization
+```
+
+The server may respond:
+
+```http
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: https://frontend.example.com
+Access-Control-Allow-Methods: GET, POST, PUT
+Access-Control-Allow-Headers: Content-Type, Authorization
+```
+
+### Important Note:
+A successful preflight only means that the browser is allowed to send the actual request.   
+The actual request may still fail due to authentication, authorization, validation, or server errors.
+
+
+## What Are the Common CORS Response Headers?
+
+| Header | Purpose |
+| --- | --- |
+| `Access-Control-Allow-Origin` | Specifies which origin is allowed to access the resource. |
+| `Access-Control-Allow-Methods` | Specifies the allowed HTTP methods. |
+| `Access-Control-Allow-Headers` | Specifies the allowed request headers. |
+| `Access-Control-Allow-Credentials` | Indicates whether credentials can be included in cross-origin requests. |
+| `Access-Control-Expose-Headers` | Specifies which response headers are accessible to browser JavaScript. |
+| `Access-Control-Max-Age` | Specifies how long the browser can cache the preflight response. |
+
+### Important Preflight Request Headers
+
+These are request headers sent by the browser during a preflight request:
+
+| Header | Purpose |
+| --- | --- |
+| `Access-Control-Request-Method` | Indicates the HTTP method the browser wants to use in the actual request. |
+| `Access-Control-Request-Headers` | Indicates the headers the browser wants to include in the actual request. |
+| `Origin` | Identifies the origin making the cross-origin request. |
+
+
+## How Does CORS Work?
+
+CORS allows a server to specify which cross-origin requests a browser may allow through response headers.
+
+For certain cross-origin requests, the browser first sends a Preflight Request (OPTIONS) to check whether the actual request is permitted.
+
+
+
+**The Backend defines the CORS policy**, while the **Browser enforces it by checking the CORS response headers**.
+
+For example, in ASP.NET Core:
+
+```csharp
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+```
+
+### Request Flow:
+
+For certain cross-origin requests, the browser performs the following steps:
+
+1. **Preflight Request (OPTIONS)**: If the cross-origin request requires preflight, the browser first sends an OPTIONS request to ask the server whether the actual request is allowed.
+2. **Preflight Response**: The server responds with CORS headers indicating whether the requested method and headers are permitted.
+3. **Actual Request**: If the preflight check succeeds, the browser sends the actual request.
+4. **Actual Response**: The server processes the request and returns the response with the appropriate CORS headers. The browser checks these headers before allowing JavaScript to read the response.
+
+
+
+
+## Important CORS Note:
+### When credentials are allowed, the server must specify an explicit allowed origin.`Access-Control-Allow-Origin: *` cannot be used with credentialed CORS requests.
+
+When a frontend sends credentials (such as cookies) with a cross-origin request, the server must specify the exact allowed origin.
+
+The server cannot use `*` (wildcard) with credentialed CORS requests.
+
+Example:
+
+Suppose you have:
+
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:5000`
+
+The frontend sends a request with cookies:
+
+
+```javascript
+fetch("http://localhost:5000/api/profile", {
+    credentials: "include"
+});
+```
+
+The backend must return these headers:
+
+```http
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Credentials: true
+```
+
+Incorrect configuration:
+
+
+```http
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+```
+
+The browser rejects this CORS response because wildcard origins cannot be used with credentials.   
+**Key Point:** When allowing credentials, always specify an explicit origin instead of using `*`.
 
 
 
