@@ -15,6 +15,7 @@ Welcome to the **Interview Preparation Repository**! This repository is designed
 - [Design Patterns](./DesignPatterns.md)  
 - [Language Integrated Query (LINQ)](./LINQ.md)
 - [Entity Framework](./EntityFramework.md)
+- [HTTP Fundamentals](./HTTP.md)
 - [Web Infrastructure Basics](./WebInfrastructureBasics.md)  
 
 
