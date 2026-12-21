@@ -6,5 +6,8 @@
 - [Boolean Logic and Bitwise Operations](./RelatedDocuments/ComputerScienceFundamentals/BooleanLogicAandBitwiseOperations/BooleanLogicAndBitwiseOperations.md)
 - [DataRepresentation](./RelatedDocuments/ComputerScienceFundamentals/DataRepresentation/DataRepresentation.md)
 - [Operating System Fundamentals](./RelatedDocuments/ComputerScienceFundamentals/OperatingSystemFundamentals.md)
+- [Big O Notation (Part of Data-Structures-And-Algorithms Repo)](https://github.com/MohamedHashish42/Data-Structures-And-Algorithms/blob/master/1-%20Big%20O/BigO.md)
+- [Data Structure (Part of Data-Structures-And-Algorithms Repo)](https://github.com/MohamedHashish42/Data-Structures-And-Algorithms/blob/master/2-Data%20Structure/DataStructure.md)
+
 
 
