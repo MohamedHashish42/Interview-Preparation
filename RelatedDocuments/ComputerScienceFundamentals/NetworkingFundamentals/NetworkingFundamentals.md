@@ -9,6 +9,16 @@
 - [What Are Network Protocols?](#what-are-network-protocols)
 - [Basics Quick Revision](#basics-quick-revision)
 
+### IP Addressing
+- [What Is an IP Address?](#what-is-an-ip-address)
+- [What Is the Difference Between IPv4 and IPv6?](#what-is-the-difference-between-ipv4-and-ipv6)
+- [What Is the Difference Between Public and Private IP Addresses?](#what-is-the-difference-between-public-and-private-ip-addresses)
+- [What Is a Subnet Mask?](#what-is-a-subnet-mask)
+- [What Is a MAC Address?](#what-is-a-mac-address)
+- [What Is the Difference Between an IP Address and a MAC Address?](#what-is-the-difference-between-an-ip-address-and-a-mac-address)
+- [What Is a Default Gateway?](#what-is-a-default-gateway)
+- [IP Addressing Quick Revision](#ip-addressing-quick-revision)
+
 
 
 # Basics
@@ -160,3 +170,175 @@ A **network protocol** is a set of rules that defines how devices communicate an
 5. **TCP/IP Model:** A practical networking model consisting of four layers (or five in some references).
 6. **Network Protocol:** Rules that define how devices communicate and exchange data.
 7. **OSI vs TCP/IP:** OSI explains networking through seven conceptual layers, while TCP/IP describes the architecture used by Internet protocols.
+
+
+
+# IP Addressing
+
+## What Is an IP Address?
+
+An **IP (Internet Protocol) Address** is a logical address assigned to a device or network interface to identify it and enable communication over an IP network.
+
+An IP address helps identify the source and destination of network packets.
+
+**Example:** A server might have an IP address such as `192.168.1.10`.
+
+## What Is the Difference Between IPv4 and IPv6?
+
+IPv4 and IPv6 are two versions of the Internet Protocol used to identify devices on IP networks.
+
+| IPv4 | IPv6 |
+| --- | --- |
+| Uses 32-bit addresses. | Uses 128-bit addresses. |
+| Written in dotted-decimal format. | Written in hexadecimal format separated by colons. |
+| Provides approximately 4.3 billion addresses. | Provides a vastly larger address space. |
+| Example: `192.168.1.10` | Example: `2001:db8::1` |
+
+**Main Difference:** IPv6 was introduced primarily to address the limited address space of IPv4 and provides additional improvements to IP addressing and network configuration.
+
+## What Is the Difference Between Public and Private IP Addresses?
+
+IP addresses can be classified as **Public IP Addresses** or **Private IP Addresses** based on how they are used in network communication.
+
+### 1. Public IP Address (External IP)
+A Public IP Address is an IP address that is globally routable on the public Internet and is used to identify a network interface or endpoint for Internet communication.
+
+- Assigned by an Internet Service Provider (ISP) or another authorized network allocation process.
+- Globally routable over the Internet.
+- Can be reachable from the Internet when routing and firewall rules allow it.
+
+### 2. Private IP Address (Internal IP)
+
+A Private IP Address is used for communication within private networks, such as home, office, or corporate networks.
+
+- Commonly assigned to devices connected to a local network.
+- Not directly routable over the public Internet.
+- Can be reused across different private networks.
+
+
+
+### 3. What Is NAT (Network Address Translation)?
+
+NAT is a networking technique that translates IP addresses in packet headers as packets pass between networks.
+
+One common type of NAT is **PAT (Port Address Translation)**, which translates both IP addresses and port numbers.
+
+PAT allows multiple devices with Private IP Addresses to access the Internet using a single Public IP Address. It uses different port numbers to keep track of each device's connections and forward incoming responses to the correct device.
+
+**Example:**
+
+- Computer: `192.168.1.10`
+- Mobile Phone: `192.168.1.11`
+- Router Public IP: `203.0.113.5`
+
+When both devices access the Internet, PAT translates their private source IP addresses into the router's Public IP Address and uses different port numbers to distinguish their connections.
+
+**Main Difference:**
+
+- **Public IP:** Used for communication across the public Internet.
+- **Private IP:** Used for communication within private networks.
+- **NAT:** Translates IP addresses between networks.
+
+## What Is a Subnet Mask?
+A **Subnet Mask** is a 32-bit number used with an **IPv4** address to identify which bits represent the network portion and which bits represent the host portion.
+
+- **Network Portion:** Identifies the network.
+- **Host Portion:** Identifies a specific interface within that network.
+
+**Example:**
+
+Suppose we have:
+- **IP Address:** `192.168.1.10`
+- **Subnet Mask:** `255.255.255.0` (`/24`)
+
+In this case:
+- `192.168.1` represents the network portion.
+- `10` represents the host portion.
+
+This is because the subnet mask `255.255.255.0` indicates that the first 24 bits represent the network portion, while the remaining 8 bits represent the host portion.
+
+**For more detail:** [Subnet Mask](./SubnetMask.md)
+
+
+## What Is a MAC Address?
+
+A **MAC (Media Access Control) Address** is a link-layer address associated with a network interface and used for communication within a local network.
+
+It is commonly represented as six hexadecimal pairs.
+
+**Example:** `00:1A:2B:3C:4D:5E`
+
+**Important:**
+
+- MAC addresses operate at the Data Link layer of the OSI model.
+- IP addresses operate at the Network layer.
+- A network interface may use a configured or randomized MAC address instead of its factory-assigned address.
+
+## What Is the Difference Between an IP Address and a MAC Address?
+
+Both addresses help deliver network traffic, but they serve different purposes.
+
+| IP Address | MAC Address |
+| --- | --- |
+| Logical network address. | Link-layer address. |
+| Operates at the Network layer. | Operates at the Data Link layer. |
+| Used for communication across networks. | Used for communication within a local network segment. |
+| Can change depending on network configuration. | Usually associated with a network interface, but can be changed or randomized. |
+| IPv4 uses 32 bits; IPv6 uses 128 bits. | Common Ethernet MAC addresses use 48 bits. |
+
+
+**In simple words:**
+
+- IP identifies the network destination.
+- MAC identifies the local network interface used to deliver a frame.
+
+**Example:** When a device sends data to another device on a different network, IP addressing identifies the remote destination, while the local frame is addressed to the MAC address of the next hop, usually the default gateway.
+
+
+
+## What Is a Default Gateway?
+
+
+A **Default Gateway** is a network device (usually a router) that forwards data from a device on a local network to devices on other networks.
+
+It provides a path to other networks, including the Internet.
+
+
+**How It Works**  
+
+When a device wants to communicate with another device, it checks whether the destination IP address belongs to its local subnet.
+
+- **Same Subnet:** The device sends data directly to the destination device using its MAC address, typically resolved through ARP (Address Resolution Protocol).
+- **Different Subnet:** The device sends data to the Default Gateway, which forwards it toward the destination network.
+
+**Example**  
+
+Consider the following network:
+
+- Your Computer IP: `192.168.1.10`
+- Default Gateway IP: `192.168.1.1`
+- Destination IP: `8.8.8.8`
+
+When your computer wants to send data to `8.8.8.8`:
+
+1. Your computer checks whether `8.8.8.8` belongs to its local subnet.
+2. Since it belongs to a different network, your computer sends the data to the Default Gateway (`192.168.1.1`), using the router's MAC Address as the destination MAC address. The destination IP address remains `8.8.8.8` because that is the final destination.
+3. The router receives the data and forwards it toward the destination network.
+
+> **Important:** The default gateway is typically the local router's IP address on the same subnet.
+
+
+## IP Addressing Quick Revision
+
+1. **IP Address:** A logical address used to identify devices or network interfaces on an IP network.
+2. **IPv4:** Uses 32-bit addresses.
+3. **IPv6:** Uses 128-bit addresses.
+4. **Public IP:** Used for communication over the public Internet.
+5. **Private IP:** Used within private networks.
+6. **NAT:** Translates IP addresses between networks.
+7. **PAT:** Translates IP addresses and port numbers, allowing multiple devices to share a single Public IP Address.
+8. **Subnet Mask:** Identifies the network and host portions of an IPv4 address.
+9. **Default Gateway:** Forwards traffic destined for other networks.
+10. **MAC Address:** A link-layer address used for local network communication.
+11.  **IP vs MAC:** IP supports routing between networks; MAC supports frame delivery on a local network segment.
+
