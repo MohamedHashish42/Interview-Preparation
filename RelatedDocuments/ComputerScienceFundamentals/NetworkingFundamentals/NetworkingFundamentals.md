@@ -1,6 +1,6 @@
 # Networking Fundamentals
 
-### Basics
+## Basics
 - [What Is a Computer Network?](#what-is-a-computer-network)
 - [What Are the Types of Networks (LAN and WAN)?](#what-are-the-types-of-networks-lan-and-wan)
 - [What Is the OSI Model?](#what-is-the-osi-model)
@@ -9,7 +9,7 @@
 - [What Are Network Protocols?](#what-are-network-protocols)
 - [Basics Quick Revision](#basics-quick-revision)
 
-### IP Addressing
+## IP Addressing
 - [What Is an IP Address?](#what-is-an-ip-address)
 - [What Is the Difference Between IPv4 and IPv6?](#what-is-the-difference-between-ipv4-and-ipv6)
 - [What Is the Difference Between Public and Private IP Addresses?](#what-is-the-difference-between-public-and-private-ip-addresses)
@@ -18,6 +18,16 @@
 - [What Is the Difference Between an IP Address and a MAC Address?](#what-is-the-difference-between-an-ip-address-and-a-mac-address)
 - [What Is a Default Gateway?](#what-is-a-default-gateway)
 - [IP Addressing Quick Revision](#ip-addressing-quick-revision)
+
+## Ports and Network Communication
+- [1. What Is a Port Number?](#1-what-is-a-port-number)
+- [2. What Is the Difference Between an IP Address and a Port Number?](#2-what-is-the-difference-between-an-ip-address-and-a-port-number)
+- [3. What Are the Common Port Numbers?](#3-what-are-the-common-port-numbers)
+- [4. What Is a Socket?](#4-what-is-a-socket)
+- [5. What Is DNS?](#5-what-is-dns)
+- [6. How Does DNS Resolution Work?](#6-how-does-dns-resolution-work)
+- [Quick Revision – Important Points](#quick-revision--important-points)
+
 
 
 
@@ -341,4 +351,145 @@ When your computer wants to send data to `8.8.8.8`:
 9. **Default Gateway:** Forwards traffic destined for other networks.
 10. **MAC Address:** A link-layer address used for local network communication.
 11.  **IP vs MAC:** IP supports routing between networks; MAC supports frame delivery on a local network segment.
+
+
+
+# Ports and Network Communication
+
+## 1. What Is a Port Number?
+
+A **Port Number** is a 16-bit number used by transport protocols such as TCP and UDP to identify a specific application or service endpoint on a device.
+
+It allows multiple applications to communicate over the network using the same IP address.
+
+Port numbers range from `0` to `65535` because a port number is represented using **16 bits**.  
+$2^{16} - 1 = 65535$  
+Therefore, there are **65,536 possible port numbers** (from `0` to `65535`).
+
+**Example:**
+- A web server may listen on port `443` for HTTPS traffic.
+- A database server may listen on port `1433` for SQL Server connections.
+
+## 2. What Is the Difference Between an IP Address and a Port Number?
+
+An IP address identifies a network destination, while a port number identifies the destination application or service on that device.
+
+| IP Address | Port Number |
+|---|---|
+| Identifies a device's network interface. | Identifies an application endpoint within a device. |
+| Used for network addressing and routing. | Used to deliver data to the appropriate process. |
+| IPv4 uses 32 bits; IPv6 uses 128 bits. | Uses 16 bits. |
+| Example: `192.168.1.10` | Example: `443` |
+
+**Example:** `192.168.1.10:443`
+
+- `192.168.1.10` identifies the destination IP address.
+- `443` identifies the destination port.
+
+Together with a transport protocol (TCP or UDP), they identify a network endpoint.
+
+## 3. What Are the Common Port Numbers?
+
+Some port numbers are commonly associated with specific network services.
+
+| Port | Protocol / Service | Purpose |
+|---|---|---|
+| `20, 21` | FTP | File transfer |
+| `22` | SSH | Secure remote access |
+| `25` | SMTP | Sending email |
+| `53` | DNS | Domain name resolution |
+| `80` | HTTP | Web communication |
+| `110` | POP3 | Receiving email |
+| `143` | IMAP | Email access |
+| `443` | HTTPS | Secure web communication |
+| `1433` | Microsoft SQL Server | Database connections |
+| `3306` | MySQL | Database connections |
+| `5432` | PostgreSQL | Database connections |
+| `3389` | RDP | Remote Desktop access |
+
+**Port Number Ranges:**
+
+- **Well-Known Ports (0–1023):** Assigned to commonly used standard services.
+- **Registered Ports (1024–49151):** Registered for specific applications and services.
+- **Dynamic/Private Ports (49152–65535):** Commonly used for temporary client-side connections.
+
+**Note:** These are standard assignments; applications can use different ports when configured to do so.
+
+## 4. What Is a Socket?
+
+A **Socket** is a communication endpoint that an application uses to send and receive data over a network.
+
+To understand it, consider the following example:
+
+Imagine a server running two applications:
+
+- A Web Server listening on port `80`.
+- Another application listening on port `5000`.
+
+The server has the IP address `192.168.1.10`.
+
+If a client wants to communicate with the Web Server, it uses:
+
+`192.168.1.10:80`
+
+If it wants to communicate with the other application, it uses:
+
+`192.168.1.10:5000`
+
+In this example:
+
+- **IP Address:** Identifies the server (which device?).
+- **Port Number:** Identifies the application endpoint on that server (which application/service?).
+- **Socket:** Is the software endpoint that the application uses to send and receive network data.
+
+### How Are They Related?
+
+A socket endpoint is identified by an IP address, a port number, and a transport protocol (TCP or UDP).
+
+For example:
+
+`TCP + 192.168.1.10 + 5000`
+
+This identifies a TCP socket endpoint on the server.
+
+**In .NET:** The `System.Net.Sockets.Socket` class allows applications to create sockets and communicate over a network using TCP or UDP.
+
+
+## 5. What Is DNS?
+
+**DNS (Domain Name System)** is a distributed naming system that translates domain names into IP addresses.
+
+It allows users and applications to access services using human-readable names instead of remembering IP addresses.
+
+**Example:**
+
+`www.example.com` → `93.184.216.34`
+
+## 6. How Does DNS Resolution Work?
+
+**DNS Resolution** is the process of finding the IP address associated with a domain name.
+
+A simplified resolution process is:
+
+1. The application requests the IP address of a domain.
+2. The operating system checks its local DNS cache.
+3. If the result is not cached, the request is sent to a configured DNS resolver.
+4. If necessary, the resolver queries other DNS servers to find the answer.
+5. The resolver returns the IP address to the client.
+6. The client can use that IP address to connect to the destination server.
+
+**Important:**
+- DNS results are commonly cached to reduce lookup time.
+- DNS commonly uses UDP port `53`.
+- TCP port `53` is also used, including for certain responses and DNS zone transfers.
+- DNS resolution provides the IP address that the client can use to connect to the destination server.
+
+## Quick Revision – Important Points
+
+1. **Port Number:** Identifies an application or service endpoint using TCP or UDP.
+2. **IP Address:** Identifies the network destination.
+3. **Port Ranges:** Well-Known (0–1023), Registered (1024–49151), Dynamic/Private (49152–65535).
+4. **Socket:** A software endpoint used for network communication.
+5. **DNS:** Translates domain names into IP addresses.
+6. **DNS Resolution:** The process of finding the IP address associated with a domain name.
 
