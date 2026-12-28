@@ -29,7 +29,13 @@
 - [Quick Revision – Important Points](#quick-revision--important-points)
 
 
-
+## Network Infrastructure
+[1. What Is a Router?](#1-what-is-a-router)  
+[2. What Is a Switch?](#2-what-is-a-switch)  
+[3. What Is a Firewall?](#3-what-is-a-firewall)  
+[4. What Is NAT?](#4-what-is-nat)  
+[5. What Is a Proxy Server?](#5-what-is-a-proxy-server)  
+[6. What Is a Load Balancer?](#6-what-is-a-load-balancer)  
 
 # Basics
 ## What Is a Computer Network?
@@ -229,11 +235,11 @@ A Private IP Address is used for communication within private networks, such as 
 
 ### 3. What Is NAT (Network Address Translation)?
 
-NAT is a networking technique that translates IP addresses in packet headers as packets pass between networks.
+**NAT (Network Address Translation)** is a networking technique that translates IP addresses in packet headers as packets pass between networks.
 
 One common type of NAT is **PAT (Port Address Translation)**, which translates both IP addresses and port numbers.
 
-PAT allows multiple devices with Private IP Addresses to access the Internet using a single Public IP Address. It uses different port numbers to keep track of each device's connections and forward incoming responses to the correct device.
+PAT allows multiple devices with Private IP Addresses to access the Internet using a single Public IP Address. It uses different source port numbers to distinguish connections and forward incoming responses to the correct internal devices.
 
 **Example:**
 
@@ -493,3 +499,151 @@ A simplified resolution process is:
 5. **DNS:** Translates domain names into IP addresses.
 6. **DNS Resolution:** The process of finding the IP address associated with a domain name.
 
+
+
+## Network Infrastructure
+
+## 1. What Is a Router?
+
+A **Router** is a network device that forwards packets between different IP networks.
+
+It uses IP addresses and routing information to determine where packets should be sent.
+
+**Example:**  
+A home router connects the local network to the Internet and forwards traffic between them.
+
+> **Important:** A router commonly acts as the default gateway for devices on a local network.
+
+## 2. What Is a Switch?
+
+A **Switch** is a network device that connects devices within a local network and forwards Ethernet frames based on MAC addresses.
+
+It learns which devices are connected to its ports and uses that information to forward frames to the appropriate destination.
+
+**Example:**   
+An office switch connects computers, printers, and servers within the same local network.
+
+**Router vs Switch:**
+
+| Router | Switch |
+|---|---|
+| Connects different IP networks. | Connects devices within a local network. |
+| Forwards packets based on IP addresses. | Forwards frames based on MAC addresses. |
+| A traditional router operates at the **Network layer (Layer 3)**. | A traditional switch operates at the **Data Link layer (Layer 2)**. |
+
+> **Note:** Layer 3 switches can also perform routing between different IP networks.
+
+## 3. What Is a Firewall?
+
+A **Firewall** is a security system that monitors and controls network traffic based on predefined security rules.
+
+It can allow or block traffic based on criteria such as:
+- Source and destination IP addresses.
+- Port numbers.
+- Network protocols.
+
+**Example:**   
+A server firewall may allow incoming HTTPS traffic on port `443` while blocking unauthorized connections to other ports.
+
+**Purpose:** Protects systems and networks from unauthorized network access.
+
+## 4. What Is NAT?
+
+**NAT (Network Address Translation)** is a networking technique that translates IP addresses in packet headers as packets pass between networks.
+
+One common type of NAT is **PAT (Port Address Translation)**, which translates both IP addresses and port numbers.
+
+PAT allows multiple devices with Private IP Addresses to access the Internet using a single Public IP Address. It uses different source port numbers to distinguish connections and forward incoming responses to the correct internal devices.
+
+**Example:**
+
+- Computer: `192.168.1.10`
+- Mobile Phone: `192.168.1.11`
+- Router Public IP: `203.0.113.5`
+
+When both devices access the Internet, PAT translates their private source IP addresses into the router's Public IP Address and uses different port numbers to distinguish their connections.
+
+
+**Important:** NAT and Firewall are different:
+- NAT translates network addresses.
+- A Firewall controls which network traffic is allowed or blocked.
+
+## 5. What Is a Proxy Server?
+
+A **Proxy Server** is an intermediary that sits between a client and another server, handling requests on behalf of one side.
+
+
+---
+
+### What Is a Forward Proxy?
+A **Forward Proxy** is a server that receives requests from clients and forwards them to external servers on their behalf.
+
+**Common responsibilities include:**
+- Hiding clients' original IP addresses from destination servers.
+- Filtering and controlling outgoing traffic.
+- Caching responses.
+- Enforcing organizational access policies.
+
+
+**Example:**  
+A company may use a proxy server to control employees' access to external websites.
+
+When an employee tries to access an external website, the request first goes to the Proxy Server through the company's network. The proxy checks whether the website is allowed by the company's policies. If allowed, it forwards the request to the destination server; otherwise, it blocks the request.
+
+---
+
+### What Is a Reverse Proxy?
+
+A **Reverse Proxy** is a server that receives requests from clients and forwards them to one or more backend servers.
+
+> Unlike a forward proxy, which acts on behalf of clients, a reverse proxy acts on behalf of backend servers.
+
+**Common responsibilities include:**
+- Routing requests to backend services.
+- SSL/TLS termination.
+- Load balancing.
+- Caching.
+- Hiding internal server details.
+
+**Example:**   
+A company may use a reverse proxy to manage incoming requests to its web application.
+
+When a user tries to access the company's website, the request first goes to the reverse proxy instead of directly to the backend server. The reverse proxy forwards the request to the appropriate backend server, which processes the request and returns the response through the reverse proxy to the user.
+
+
+## 6. What Is a Load Balancer?
+
+A **Load Balancer** distributes incoming network traffic across multiple backend servers to improve availability, scalability, and resource utilization.
+
+Instead of sending all requests to one server, it distributes them across available servers according to a configured algorithm.
+
+> **Note:** A Reverse Proxy can also perform load balancing by distributing requests across multiple backend servers.
+
+Common distribution methods include:
+- **Round Robin:** Distributes requests across servers in sequence.
+- **Least Connections:** Sends new requests to the server with the fewest active connections.
+- **Weighted Distribution:** Sends more traffic to servers with higher assigned capacity.  
+
+**Example:**    
+
+A website runs three instances of an ASP.NET Core application. A load balancer distributes incoming requests among them.
+
+
+**Benefits:**  
+- Improves application availability.
+- Helps handle increased traffic.
+- Prevents a single server from becoming overloaded.
+- Supports scaling across multiple application instances.
+
+
+## Quick Revision – Important Points
+
+1. **Router:** Connects different IP networks and forwards packets.
+2. **Switch:** Connects devices within a local network and forwards frames.
+3. **Firewall:** Controls network traffic based on security rules.
+4. **NAT:** Translates IP addresses between networks.
+5. **PAT:** Translates IP addresses and port numbers, allowing multiple devices to share a single Public IP Address.
+6. **Proxy Server:** Acts as an intermediary that sits between a client and another server, handling requests on behalf of one side.
+7. **Forward Proxy:** Receives requests from clients and forwards them to external servers on their behalf.
+8. **Reverse Proxy:** Receives requests from clients and forwards them to one or more backend servers.
+9. **Load Balancer:** Distributes traffic across multiple backend servers.
