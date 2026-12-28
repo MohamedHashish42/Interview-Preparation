@@ -20,22 +20,23 @@
 - [IP Addressing Quick Revision](#ip-addressing-quick-revision)
 
 ## Ports and Network Communication
-- [1. What Is a Port Number?](#1-what-is-a-port-number)
-- [2. What Is the Difference Between an IP Address and a Port Number?](#2-what-is-the-difference-between-an-ip-address-and-a-port-number)
-- [3. What Are the Common Port Numbers?](#3-what-are-the-common-port-numbers)
-- [4. What Is a Socket?](#4-what-is-a-socket)
-- [5. What Is DNS?](#5-what-is-dns)
-- [6. How Does DNS Resolution Work?](#6-how-does-dns-resolution-work)
-- [Quick Revision – Important Points](#quick-revision--important-points)
-
+- [What Is a Port Number?](#what-is-a-port-number)
+- [What Is the Difference Between an IP Address and a Port Number?](#what-is-the-difference-between-an-ip-address-and-a-port-number)
+- [What Are the Common Port Numbers?](#what-are-the-common-port-numbers)
+- [What Is a Socket?](#what-is-a-socket)
+- [What Is DNS?](#what-is-dns)
+- [How Does DNS Resolution Work?](#how-does-dns-resolution-work)
+- [Ports and Network Communication Quick Revision](#ports-and-network-communication-quick-revision) 
 
 ## Network Infrastructure
-[1. What Is a Router?](#1-what-is-a-router)  
-[2. What Is a Switch?](#2-what-is-a-switch)  
-[3. What Is a Firewall?](#3-what-is-a-firewall)  
-[4. What Is NAT?](#4-what-is-nat)  
-[5. What Is a Proxy Server?](#5-what-is-a-proxy-server)  
-[6. What Is a Load Balancer?](#6-what-is-a-load-balancer)  
+- [What Is a Router?](#what-is-a-router)  
+- [What Is a Switch?](#what-is-a-switch)  
+- [What Is a Firewall?](#what-is-a-firewall)  
+- [What Is NAT?](#what-is-nat)  
+- [What Is a Proxy Server?](#what-is-a-proxy-server)  
+- [What Is a Load Balancer?](#what-is-a-load-balancer)   
+- [Network Infrastructure Quick Revision](#network-infrastructure-quick-revision) 
+
 
 # Basics
 ## What Is a Computer Network?
@@ -362,7 +363,7 @@ When your computer wants to send data to `8.8.8.8`:
 
 # Ports and Network Communication
 
-## 1. What Is a Port Number?
+## What Is a Port Number?
 
 A **Port Number** is a 16-bit number used by transport protocols such as TCP and UDP to identify a specific application or service endpoint on a device.
 
@@ -376,7 +377,7 @@ Therefore, there are **65,536 possible port numbers** (from `0` to `65535`).
 - A web server may listen on port `443` for HTTPS traffic.
 - A database server may listen on port `1433` for SQL Server connections.
 
-## 2. What Is the Difference Between an IP Address and a Port Number?
+## What Is the Difference Between an IP Address and a Port Number?
 
 An IP address identifies a network destination, while a port number identifies the destination application or service on that device.
 
@@ -394,7 +395,7 @@ An IP address identifies a network destination, while a port number identifies t
 
 Together with a transport protocol (TCP or UDP), they identify a network endpoint.
 
-## 3. What Are the Common Port Numbers?
+## What Are the Common Port Numbers?
 
 Some port numbers are commonly associated with specific network services.
 
@@ -421,7 +422,7 @@ Some port numbers are commonly associated with specific network services.
 
 **Note:** These are standard assignments; applications can use different ports when configured to do so.
 
-## 4. What Is a Socket?
+## What Is a Socket?
 
 A **Socket** is a communication endpoint that an application uses to send and receive data over a network.
 
@@ -461,7 +462,7 @@ This identifies a TCP socket endpoint on the server.
 **In .NET:** The `System.Net.Sockets.Socket` class allows applications to create sockets and communicate over a network using TCP or UDP.
 
 
-## 5. What Is DNS?
+## What Is DNS?
 
 **DNS (Domain Name System)** is a distributed naming system that translates domain names into IP addresses.
 
@@ -471,7 +472,7 @@ It allows users and applications to access services using human-readable names i
 
 `www.example.com` → `93.184.216.34`
 
-## 6. How Does DNS Resolution Work?
+## How Does DNS Resolution Work?
 
 **DNS Resolution** is the process of finding the IP address associated with a domain name.
 
@@ -490,7 +491,7 @@ A simplified resolution process is:
 - TCP port `53` is also used, including for certain responses and DNS zone transfers.
 - DNS resolution provides the IP address that the client can use to connect to the destination server.
 
-## Quick Revision – Important Points
+## Ports and Network Communication Quick Revision
 
 1. **Port Number:** Identifies an application or service endpoint using TCP or UDP.
 2. **IP Address:** Identifies the network destination.
@@ -503,7 +504,7 @@ A simplified resolution process is:
 
 ## Network Infrastructure
 
-## 1. What Is a Router?
+## What Is a Router?
 
 A **Router** is a network device that forwards packets between different IP networks.
 
@@ -514,7 +515,7 @@ A home router connects the local network to the Internet and forwards traffic be
 
 > **Important:** A router commonly acts as the default gateway for devices on a local network.
 
-## 2. What Is a Switch?
+## What Is a Switch?
 
 A **Switch** is a network device that connects devices within a local network and forwards Ethernet frames based on MAC addresses.
 
@@ -533,7 +534,7 @@ An office switch connects computers, printers, and servers within the same local
 
 > **Note:** Layer 3 switches can also perform routing between different IP networks.
 
-## 3. What Is a Firewall?
+## What Is a Firewall?
 
 A **Firewall** is a security system that monitors and controls network traffic based on predefined security rules.
 
@@ -547,7 +548,7 @@ A server firewall may allow incoming HTTPS traffic on port `443` while blocking 
 
 **Purpose:** Protects systems and networks from unauthorized network access.
 
-## 4. What Is NAT?
+## What Is NAT?
 
 **NAT (Network Address Translation)** is a networking technique that translates IP addresses in packet headers as packets pass between networks.
 
@@ -568,7 +569,7 @@ When both devices access the Internet, PAT translates their private source IP ad
 - NAT translates network addresses.
 - A Firewall controls which network traffic is allowed or blocked.
 
-## 5. What Is a Proxy Server?
+## What Is a Proxy Server?
 
 A **Proxy Server** is an intermediary that sits between a client and another server, handling requests on behalf of one side.
 
@@ -611,7 +612,7 @@ A company may use a reverse proxy to manage incoming requests to its web applica
 When a user tries to access the company's website, the request first goes to the reverse proxy instead of directly to the backend server. The reverse proxy forwards the request to the appropriate backend server, which processes the request and returns the response through the reverse proxy to the user.
 
 
-## 6. What Is a Load Balancer?
+## What Is a Load Balancer?
 
 A **Load Balancer** distributes incoming network traffic across multiple backend servers to improve availability, scalability, and resource utilization.
 
@@ -635,8 +636,7 @@ A website runs three instances of an ASP.NET Core application. A load balancer d
 - Prevents a single server from becoming overloaded.
 - Supports scaling across multiple application instances.
 
-
-## Quick Revision – Important Points
+## Network Infrastructure Quick Revision
 
 1. **Router:** Connects different IP networks and forwards packets.
 2. **Switch:** Connects devices within a local network and forwards frames.
