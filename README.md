@@ -5,7 +5,11 @@
 
 # 💼 Interview Preparation
 
-Welcome to the **Interview Preparation Repository**! This repository is designed to help developers prepare for interviews by covering essential topics in .NET development, including C#, OOP, and General .NET concepts.
+Welcome to the **Interview Preparation Repository**!
+
+This repository is designed to help developers prepare for technical interviews and strengthen their software development knowledge.
+
+It covers a wide range of topics, from Computer Science fundamentals and programming concepts to software design principles, web technologies, and infrastructure, with a focus on .NET and C# where applicable.
 
 ## 📂 Categories
 - [Computer Science Fundamentals](./ComputerScienceFundamentals.md)
@@ -29,7 +33,10 @@ Inshallah, Iam going to expand the repository with new categories.
 - Search
 - Previous Interviews
 - Previous Courses
+  
+### Learning & Productivity Tools
 - [Chat GPT](https://chatgpt.com/)
+- [Gemini](https://gemini.google.com/)
 
 
 
