@@ -37,6 +37,17 @@
 - [What Is a Load Balancer?](#what-is-a-load-balancer)   
 - [Network Infrastructure Quick Revision](#network-infrastructure-quick-revision) 
 
+## Practical Networking for Backend Developers
+- [What Happens When You Enter a URL in a Browser?](#what-happens-when-you-enter-a-url-in-a-browser)  
+- [How Does a Backend Application Communicate with a Database Server?](#how-does-a-backend-application-communicate-with-a-database-server)    
+- [What Is the Relationship Between DNS and Service Availability?](#what-is-the-relationship-between-dns-and-service-availability)  
+- [What Happens When a Server Is Unreachable?](#what-happens-when-a-server-is-unreachable)  
+- [What Is the Difference Between Connection Timeout and Request Timeout?](#what-is-the-difference-between-connection-timeout-and-request-timeout)  
+- [How Do You Troubleshoot Network Connectivity Issues?](#how-do-you-troubleshoot-network-connectivity-issues)  
+- [What Are Common Networking Issues in Production?](#what-are-common-networking-issues-in-production)  
+- [Practical Networking Quick Revision](#practical-networking-quick-revision)  
+
+
 
 # Basics
 ## What Is a Computer Network?
@@ -62,7 +73,7 @@ Networks are classified based on the geographical area they cover.
 
 * **Coverage:** Connects devices or smaller networks across large geographical areas.
 * **Examples:** Networks connecting company offices across different cities or countries.
-* **The Internet:** A global network of interconnected networks and is often described as the largest WAN.
+* **The Internet:** A global network of interconnected networks, often considered the largest WAN.
 
 | Feature | LAN | WAN |
 | --- | --- | --- |
@@ -103,7 +114,7 @@ It is typically presented with **four layers**:
 | Layer | Name | Main Responsibility | Examples |
 | --- | --- | --- | --- |
 | **4** | **Application** | Provides application-level communication services. | HTTP, DNS, FTP |
-| **3** | **Transport** | Handles process-to-process communication, reliability, and flow control. | TCP, UDP |
+| **3** | **Transport** | Provides process-to-process communication and transport services such as reliability and flow control. | TCP, UDP |
 | **2** | **Internet** | Handles logical addressing and packet routing. | IP |
 | **1** | **Network Access** | Handles local network communication and physical transmission. | Ethernet, Wi-Fi |
 
@@ -159,7 +170,7 @@ A **network protocol** is a set of rules that defines how devices communicate an
 
 | Aspect | Reliable Delivery | Ordered Delivery |
 | --- | --- | --- |
-| **What It Means** | Ensures that data is delivered without loss or corruption. <br> Lost data is detected and retransmitted when necessary. | Ensures that data is delivered to the application in the same order it was sent. |
+| **What It Means** | Ensures reliable data delivery by detecting lost or corrupted data and retransmitting it when necessary. | Ensures that data is delivered to the application in the same order it was sent. |
 | **TCP vs. UDP** | **TCP:** Provides reliable delivery using acknowledgments and retransmissions. <br> **UDP:** Does not guarantee delivery or provide automatic retransmission. | **TCP:** Provides ordered delivery. <br> **UDP:** Does not guarantee packet ordering. |
 
 
@@ -222,7 +233,7 @@ A Public IP Address is an IP address that is globally routable on the public Int
 
 - Assigned by an Internet Service Provider (ISP) or another authorized network allocation process.
 - Globally routable over the Internet.
-- Can be reachable from the Internet when routing and firewall rules allow it.
+- Can be accessed from the Internet when routing, firewall rules, and service configuration allow it.
 
 ### 2. Private IP Address (Internal IP)
 
@@ -450,8 +461,7 @@ In this example:
 - **Socket:** Is the software endpoint that the application uses to send and receive network data.
 
 ### How Are They Related?
-
-A socket endpoint is identified by an IP address, a port number, and a transport protocol (TCP or UDP).
+A network socket endpoint is identified by an IP address, a port number, and a transport protocol (TCP or UDP).
 
 For example:
 
@@ -502,7 +512,7 @@ A simplified resolution process is:
 
 
 
-## Network Infrastructure
+# Network Infrastructure
 
 ## What Is a Router?
 
@@ -622,7 +632,7 @@ Instead of sending all requests to one server, it distributes them across availa
 
 Common distribution methods include:
 - **Round Robin:** Distributes requests across servers in sequence.
-- **Least Connections:** Sends new requests to the server with the fewest active connections.
+- **Least Connections:** Directs new connections to the server with the fewest active connections.
 - **Weighted Distribution:** Sends more traffic to servers with higher assigned capacity.  
 
 **Example:**    
@@ -647,3 +657,230 @@ A website runs three instances of an ASP.NET Core application. A load balancer d
 7. **Forward Proxy:** Receives requests from clients and forwards them to external servers on their behalf.
 8. **Reverse Proxy:** Receives requests from clients and forwards them to one or more backend servers.
 9. **Load Balancer:** Distributes traffic across multiple backend servers.
+
+
+
+
+# Practical Networking for Backend Developers
+
+## What Happens When You Enter a URL in a Browser?
+
+When you enter a URL in a browser, several steps happen before the requested page is displayed.
+
+The simplified process is:
+
+1. **URL Parsing:** The browser identifies the protocol, domain name, port (if specified), and requested path.
+2. **DNS Resolution:** The browser resolves the domain name into an IP address. The result may already exist in a cache.
+3. **Connection Establishment:** The browser establishes a connection with the server:
+   - TCP for HTTP/1.1 and HTTP/2.
+   - QUIC over UDP for HTTP/3.
+4. **TLS Handshake:** For HTTPS, TLS establishes a secure connection. With HTTP/3, TLS is integrated into the QUIC connection establishment.
+5. **HTTP Request:** The browser sends an HTTP request to the server.
+6. **Request Processing:** The request may pass through a reverse proxy or load balancer before reaching the backend application.
+7. **HTTP Response:** The server returns an HTTP response containing a status code, headers, and possibly a response body.
+8. **Page Rendering:** The browser processes the response and displays the page.
+
+> **Important:** This is a simplified flow. Some steps may be skipped or reused because of caching, existing connections, or other optimizations.
+
+
+
+## How Does a Backend Application Communicate with a Database Server?
+
+A backend application communicates with a database server over a network using the database's communication protocol.
+
+The simplified process is:
+
+1. **DNS Resolution:** If the database connection string uses a hostname, the application resolves it into an IP address.
+2. **Connection Establishment:** The application establishes a TCP connection to the database server's IP address and port.
+3. **TLS (Optional):** If configured, TLS secures the communication between the application and the database.
+4. **Authentication:** The application authenticates with the database using the configured credentials or authentication mechanism.
+5. **Query Execution:** The application sends database commands using the database protocol.
+6. **Response:** The database processes the commands and returns the results.
+
+**Example:**
+
+A .NET application connecting to SQL Server might use:
+
+- Database Server: `db.example.com`
+- Port: `1433`
+- Protocol: TCP
+- Database Protocol: TDS (Tabular Data Stream)
+
+> **Important: Connection Pooling**  
+> Connection pooling allows an application to reuse existing database connections instead of creating a new connection for every database operation.  
+> This reduces connection overhead and improves performance.
+
+## What Is the Relationship Between DNS and Service Availability?
+
+DNS helps clients locate services by resolving domain names into IP addresses.
+
+For example:
+
+`api.example.com` → `203.0.113.10`
+
+However, **DNS resolution does not guarantee that the service is available.**
+
+A DNS lookup may succeed while the server is:
+
+- Down or unreachable.
+- Not listening on the required port.
+- Blocked by a firewall.
+- Unable to process requests.
+
+DNS records can also be cached according to their TTL (Time To Live). Therefore, changes to DNS records may not be reflected immediately everywhere.
+
+> **Important:** DNS helps locate a service, while health checks and monitoring help determine whether that service is healthy and available.
+
+
+## What Happens When a Server Is Unreachable?
+
+When a client tries to communicate with a server but cannot establish communication or receive a response, the operation may fail or eventually time out.
+
+Possible causes include:
+
+- **DNS Failure:** The hostname cannot be resolved.
+- **Network Routing Issues:** Packets cannot reach the destination network.
+- **Firewall Restrictions:** Network traffic is blocked.
+- **Server Unavailable:** The server is down or unreachable.
+- **Port Not Listening:** The server is running, but no service is accepting connections on the requested port.
+- **TLS Problems:** The secure connection cannot be established because of certificate or configuration issues.
+- **Network Delays:** The response takes longer than the allowed timeout.
+
+**Example:**
+
+A backend application tries to connect to a database, but the database server is unavailable.
+
+The application may eventually receive a connection timeout exception.
+
+> **Important:** A failed connection does not necessarily mean the server itself is down. The problem may exist anywhere along the communication path.
+
+
+
+## What Is the Difference Between Connection Timeout and Request Timeout?
+
+Both timeouts limit how long an application waits, but they apply to different parts of an operation.
+
+---
+
+### Connection Timeout
+A **Connection Timeout** defines how long a client waits while trying to establish a connection with a remote server.
+
+**Example:**  
+A backend application tries to establish a TCP connection with a database server, but the connection cannot be established within the configured time.
+The connection attempt times out.
+
+---
+
+### Request Timeout
+A **Request Timeout** defines how long an application allows an entire request or operation to take before it times out.
+
+**Example:**  
+A backend application sends an HTTP request to an external API.
+The connection is established successfully, but the API takes too long to return a response.
+The request may time out.
+
+---
+
+### Comparison
+
+| Feature | Connection Timeout | Request Timeout |
+|---|---|---|
+| Purpose | Limits connection establishment time | Limits the overall request or operation time |
+| When It Applies | While establishing a connection | During the complete request operation |
+| Example | Cannot connect to a database server | API takes too long to respond |
+
+> **Note:** Exact timeout behavior and configuration depend on the library or framework being used.
+
+
+## How Do You Troubleshoot Network Connectivity Issues?
+
+When a backend application cannot communicate with another service, troubleshoot the connection systematically.
+
+A practical checklist:
+
+1. **Check the Hostname:** Make sure the hostname is correct.
+
+2. **Check DNS Resolution:** Verify that the hostname resolves to the expected IP address.
+
+   **Test:** Use `nslookup` to check DNS resolution.
+
+   ```powershell
+   nslookup api.example.com
+   ```
+
+3. **Check the IP Address and Port:** Confirm that the destination IP and port are correct.
+
+4. **Check Network Connectivity:** Verify that the destination is reachable from the application environment.
+
+   **Test:** Use `ping` to test basic network reachability.
+   ```powershell
+   ping api.example.com
+   ```
+   **Note:** A failed `ping` does not necessarily mean the server is unreachable. `ping` uses ICMP, which may be blocked by a firewall or disabled on the destination server. The server may still be reachable through other protocols, such as TCP or HTTPS.
+5. **Check TCP Port Connectivity:** Verify that the required TCP port is reachable.
+
+   **Test:** Use `Test-NetConnection` to check connectivity to a specific TCP port.
+   ```powershell
+   Test-NetConnection api.example.com -Port 443
+   ```
+
+6. **Check the Destination Service:** Confirm that the service is running and listening on the expected port.
+
+   **Test:** Use `netstat` on the destination server to check listening ports and active network connections.
+   ```powershell
+   netstat -ano
+   ```
+
+7. **Check TLS Configuration:** Verify certificates and TLS settings if the connection is secured.
+
+   **Test:** Use `curl -v` to inspect the HTTPS connection and identify possible TLS errors.
+
+   ```powershell
+   curl.exe -v https://api.example.com
+   ```
+
+8. **Check Logs and Exceptions:** Examine application and server logs to identify the failure.
+
+
+
+## What Are Common Networking Issues in Production?
+
+Backend applications can experience several networking problems in production.
+
+| Issue | Description | Possible Impact |
+|---|---|---|
+| DNS Resolution Failure | A hostname cannot be resolved. | Application cannot locate the service. |
+| Connection Timeout | A connection cannot be established within the allowed time. | Requests or operations fail. |
+| Request Timeout | A service takes too long to respond. | Slow requests or failed operations. |
+| High Latency | Network communication takes longer than expected. | Increased response time. |
+| Packet Loss | Some network packets fail to reach their destination. | Retransmissions, delays, or connection problems. |
+| Connection Pool Exhaustion | All available database connections in the pool are in use. | New operations may wait or fail. |
+| Firewall Restrictions | Required network traffic is blocked. | Services cannot communicate. |
+| TLS Certificate Issues | A certificate is expired, invalid, or incorrectly configured. | Secure connections fail. |
+| Load Balancer Issues | Traffic is routed incorrectly or to unhealthy instances. | Requests fail or become unreliable. |
+
+### How Can You Reduce These Problems?
+
+Some common practices include:
+
+- Configure appropriate connection and request timeouts.
+- Use connection pooling when supported.
+- Implement retries for suitable transient failures.
+- Use exponential backoff to avoid overwhelming an unavailable service with repeated requests.
+- Monitor application health, response times, and error rates.
+- Keep TLS certificates valid and correctly configured.
+- Configure load balancer health checks.
+- Avoid retrying non-idempotent operations blindly, because retries may cause duplicate operations.
+
+
+
+## Practical Networking Quick Revision
+
+- **URL Request Flow:** URL parsing → DNS resolution → connection establishment → TLS (HTTPS) → HTTP request → response.
+- **Backend-to-Database Communication:** Resolve the database hostname, establish a connection, authenticate, and exchange database commands.
+- **DNS:** Resolves domain names into IP addresses but does not guarantee service availability.
+- **Unreachable Server:** Can result from DNS, routing, firewall, server, port, or TLS problems.
+- **Connection Timeout:** Limits the time allowed to establish a connection.
+- **Request Timeout:** Limits the time allowed for an overall request or operation.
+- **Troubleshooting:** Check DNS, IP, port, connectivity, firewall, service status, TLS, and logs.
+- **Production Networking:** Monitor failures and latency, use appropriate timeouts, and handle transient failures carefully.
